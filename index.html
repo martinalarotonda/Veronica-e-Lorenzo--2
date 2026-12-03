@@ -387,7 +387,36 @@
 			50% { opacity: .4; }
 		}
     
-        </style>
+        
+        /* Racconto verticale dell'invito */
+        html { scroll-behavior: smooth; }
+        body { overflow: hidden; }
+        body.invite-open { overflow-y: auto; overflow-x: hidden; }
+        .invite { display: none; width: 100%; }
+        .invite.visible { display: block; animation: appear 1s both; }
+        .paper { width: 100%; padding: 0; background: #fffaf1; box-shadow: none; }
+        .invite-section { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 64px 34px 74px; text-align: center; overflow: hidden; }
+        .invite-section .frame { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); pointer-events: none; }
+        .section-content { position: relative; z-index: 1; width: min(100%, 520px); }
+        .section-title { font-size: clamp(20px, 6vw, 30px); letter-spacing: 4px; margin-bottom: 22px; }
+        .ceremony-time { font-size: clamp(40px, 12vw, 68px); font-weight: 600; letter-spacing: 3px; margin: 20px 0 28px; }
+        .ceremony-place { font-size: clamp(21px, 6vw, 30px); line-height: 1.18; letter-spacing: 1.5px; }
+        .luogo { font-size: clamp(20px, 6vw, 29px); font-style: italic; margin-top: 16px; }
+        .receive { font-size: 18px; letter-spacing: 2px; margin-top: 22px; }
+        .reception .castello { font-size: clamp(48px, 14vw, 78px); margin: 18px 0 4px; }
+        .closing { margin-top: 66px; font-size: 18px; font-style: italic; }
+        .scroll-hint { margin-top: 35px; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 15px; font-style: italic; letter-spacing: 1px; opacity: .75; animation: hintPulse 2s ease-in-out infinite; }
+        .scroll-hint b { font-size: 25px; font-style: normal; font-weight: 400; }
+        @keyframes hintPulse { 50% { transform: translateY(7px); opacity: .42; } }
+        .reveal { opacity: 0; transform: translateY(32px); transition: opacity 1s ease, transform 1s cubic-bezier(.22,.61,.36,1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .letter .paper { height: 100%; overflow: hidden; }
+        .letter .invite-section { display: none; }
+        .letter .invite-section:first-child { display: grid; min-height: 100%; height: 100%; }
+        .letter .scroll-hint { display: none; }
+        @media (max-height: 680px) { .invite-section { padding-top: 45px; padding-bottom: 55px; } .names + .script_word { margin-top: 22px; } .closing { margin-top: 35px; } .branch { margin: 8px auto; } }
+        @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } .reveal, .scroll-hint { transition: none; animation: none; } }
+</style>
     
     
 
@@ -418,22 +447,30 @@
         </main>
         <main class="invite" id="invite">
             <article class="paper">
-                <svg class="frame" viewBox="0 0 300 440" preserveAspectRatio="none" aria-hidden="true">
+                <section class="invite-section cover reveal visible">
+                    <svg class="frame" viewBox="0 0 300 440" preserveAspectRatio="none" aria-hidden="true">
                     <path d="M15 15 Q30 4 45 15 T75 15 T105 15 T135 15 T165 15 T195 15 T225 15 T255 15 T285 15 Q296 30 285 45 T285 75 T285 105 T285 135 T285 165 T285 195 T285 225 T285 255 T285 285 T285 315 T285 345 T285 375 T285 405 Q296 425 285 425 Q270 436 255 425 T225 425 T195 425 T165 425 T135 425 T105 425 T75 425 T45 425 T15 425 Q4 410 15 395 T15 365 T15 335 T15 305 T15 275 T15 245 T15 215 T15 185 T15 155 T15 125 T15 95 T15 65 T15 35 Q4 20 15 15Z" fill="none" stroke="#79543c" stroke-width="1.3"/>
                 </svg>
-                <!-- Modifica qui i testi dell'invito -->
-                <div class="names">VERONICA <i>e</i> LORENZO</div>
-				<div class="script_word">SAVE</div>
-                <h1 class="script">The</h1>
-				<div class="script_word">DATE</div>
-				<svg class="heart-divider" viewBox="0 0 300 40" xmlns="http://www.w3.org/2000/svg">
+                    <div class="section-content">
+                        <div class="names">VERONICA <i>e</i> LORENZO</div>
+                        <div class="script_word">SAVE</div>
+                        <h1 class="script">The</h1>
+                        <div class="script_word">DATE</div>
+                        <svg class="heart-divider" viewBox="0 0 300 40" xmlns="http://www.w3.org/2000/svg">
 					<path d="M5 20 H125 M175 20 H295" stroke="currentColor" stroke-width="1" fill="none"/>
 					<path d="M153 34 C145 24 132 10 141 9 C147 6 151 15 151 20 C154 10 161 3 165 10 C170 17 155 30 147 36" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
 				</svg>
-                <div class="date">18.06.2027</div>
-                <div class="details">
-                    <p>ORE 16:00<br>PARROCCHIA SANTA MARIA DEL ROSARIO<br>SALA DI CESENATICO</p>
-					<svg class="branch" viewBox="0 0 100 60"
+                        <div class="date">18.06.2027</div>
+                        <div class="scroll-hint"><span>Scorri verso il basso</span><b>&#8595;</b></div>
+                    </div>
+                </section>
+                <section class="invite-section ceremony reveal">
+                    <svg class="frame" viewBox="0 0 300 440" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M15 15 Q30 4 45 15 T75 15 T105 15 T135 15 T165 15 T195 15 T225 15 T255 15 T285 15 Q296 30 285 45 T285 75 T285 105 T285 135 T285 165 T285 195 T285 225 T285 255 T285 285 T285 315 T285 345 T285 375 T285 405 Q296 425 285 425 Q270 436 255 425 T225 425 T195 425 T165 425 T135 425 T105 425 T75 425 T45 425 T15 425 Q4 410 15 395 T15 365 T15 335 T15 305 T15 275 T15 245 T15 215 T15 185 T15 155 T15 125 T15 95 T15 65 T15 35 Q4 20 15 15Z" fill="none" stroke="#79543c" stroke-width="1.3"/>
+                </svg>
+                    <div class="section-content">
+                        <div class="section-title">LA CERIMONIA</div>
+                        <svg class="branch" viewBox="0 0 100 60"
 						 xmlns="http://www.w3.org/2000/svg">
 
 						<g fill="none"
@@ -471,8 +508,61 @@
 
 						</g>
 					</svg>
-                    <p>RICEVIMENTO PRESSO<br><span class="castello">il Castello di Ribano</span><br><span class="luogo">Savignano sul Rubicone</span></p>
-                </div>
+                        <div class="ceremony-time">ORE 16:00</div>
+                        <div class="ceremony-place">PARROCCHIA<br>SANTA MARIA DEL ROSARIO</div>
+                        <div class="luogo">Sala di Cesenatico</div>
+                    </div>
+                </section>
+                <section class="invite-section reception reveal">
+                    <svg class="frame" viewBox="0 0 300 440" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M15 15 Q30 4 45 15 T75 15 T105 15 T135 15 T165 15 T195 15 T225 15 T255 15 T285 15 Q296 30 285 45 T285 75 T285 105 T285 135 T285 165 T285 195 T285 225 T285 255 T285 285 T285 315 T285 345 T285 375 T285 405 Q296 425 285 425 Q270 436 255 425 T225 425 T195 425 T165 425 T135 425 T105 425 T75 425 T45 425 T15 425 Q4 410 15 395 T15 365 T15 335 T15 305 T15 275 T15 245 T15 215 T15 185 T15 155 T15 125 T15 95 T15 65 T15 35 Q4 20 15 15Z" fill="none" stroke="#79543c" stroke-width="1.3"/>
+                </svg>
+                    <div class="section-content">
+                        <div class="section-title">IL RICEVIMENTO</div>
+                        <svg class="branch" viewBox="0 0 100 60"
+						 xmlns="http://www.w3.org/2000/svg">
+
+						<g fill="none"
+						   stroke="currentColor"
+						   stroke-width="1.5"
+						   stroke-linecap="round"
+						   stroke-linejoin="round">
+
+							<!-- Ramo principale -->
+							<path d="M12 50 Q36 29 69 20"/>
+
+							<!-- Foglie superiori -->
+							<path d="M24 41 Q25 28 35 23 Q34 34 24 41
+									 M24 41 L32 28"/>
+
+							<path d="M39 32 Q41 19 55 12 Q52 25 39 32
+									 M39 32 L51 17"/>
+
+							<path d="M54 26 Q57 15 71 12 Q67 23 54 26
+									 M54 26 L67 16"/>
+
+							<!-- Foglia all'estremità -->
+							<path d="M66 21 Q77 17 86 22 Q76 28 66 21
+									 M66 21 L82 22"/>
+
+							<!-- Foglie inferiori -->
+							<path d="M28 39 Q42 37 51 49 Q36 48 28 39
+									 M28 39 L46 46"/>
+
+							<path d="M43 31 Q56 29 64 42 Q50 40 43 31
+									 M43 31 L59 38"/>
+
+							<path d="M57 25 Q70 25 77 35 Q64 34 57 25
+									 M57 25 L73 32"/>
+
+						</g>
+					</svg>
+                        <div class="receive">RICEVIMENTO PRESSO</div>
+                        <div class="castello">il Castello di Ribano</div>
+                        <div class="luogo">Savignano sul Rubicone</div>
+                        <div class="closing">Vi aspettiamo per festeggiare insieme</div>
+                    </div>
+                </section>
             </article>
         </main>
         <script>
@@ -480,20 +570,39 @@
         const env = document.getElementById('envelope');
         const invite = document.getElementById('invite');
         const seal = document.getElementById('seal');
-		const paper = invite.querySelector('.paper');
-		
-		env.querySelector('.letter').appendChild(paper.cloneNode(true));
+        const paper = invite.querySelector('.paper');
 
-        seal.onclick = () => {
-			seal.disabled = true;
+        env.querySelector('.letter').appendChild(paper.cloneNode(true));
 
-			env.classList.add('open');
-			intro.classList.add('active');
+        seal.addEventListener('click', () => {
+            seal.disabled = true;
+            env.classList.add('open');
+            intro.classList.add('active');
 
-			setTimeout(() => {
-				env.classList.add('dissolve');
-			}, 2300);
-		};    
+            setTimeout(() => env.classList.add('dissolve'), 2300);
+
+            setTimeout(() => {
+                intro.style.display = 'none';
+                invite.classList.add('visible');
+                document.body.classList.add('invite-open');
+                window.scrollTo(0, 0);
+                startRevealObserver();
+            }, 3500);
+        });
+
+        function startRevealObserver() {
+            const sections = invite.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) {
+                sections.forEach(section => section.classList.add('visible'));
+                return;
+            }
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.3 });
+            sections.forEach(section => observer.observe(section));
+        }
         </script>
     </body>
 </html>
