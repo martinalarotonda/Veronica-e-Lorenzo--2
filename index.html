@@ -684,10 +684,10 @@
             env.classList.add('open');
             intro.classList.add('active');
 			
-            setTimeout(() => env.classList.add('dissolve'), 3500);
+            setTimeout(() => env.classList.add('dissolve'), 2500);
 			
 			setTimeout(() => { invite.classList.add('visible');
-			}, 3500);
+			}, 2500);
 
             setTimeout(() => {
                 intro.style.display = 'none';
@@ -695,7 +695,7 @@
                 document.body.classList.add('invite-open');
                 window.scrollTo(0, 0);
                 startRevealObserver();
-            }, 5000);
+            }, 3500);
         });
 
         function startRevealObserver() {
