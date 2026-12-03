@@ -395,7 +395,7 @@
         .invite { display: none; width: 100%; }
         .invite.visible { display: block; animation: appear 1s both; }
         .paper { width: 100%; padding: 0; background: #fffaf1; box-shadow: none; }
-        .invite-section { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 64px 34px 74px; text-align: center; overflow: hidden; }
+        .invite-section { position: relative; min-height: auto; display: grid; place-items: center; padding: 64px 34px 74px; text-align: center; overflow: hidden; }
         .invite-section .frame { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); pointer-events: none; }
         .section-content { position: relative; z-index: 1; width: min(100%, 520px); }
         .section-title { font-size: clamp(20px, 6vw, 30px); letter-spacing: 4px; margin-bottom: 22px; }
@@ -403,7 +403,8 @@
         .ceremony-place { font-size: clamp(21px, 6vw, 30px); line-height: 1.18; letter-spacing: 1.5px; }
         .luogo { font-size: clamp(20px, 6vw, 29px); font-style: italic; margin-top: 16px; }
         .receive { font-size: 18px; letter-spacing: 2px; margin-top: 22px; }
-        .reception .castello { font-size: clamp(48px, 14vw, 78px); margin: 18px 0 4px; }
+        .reception { padding-bottom:140px; } 
+		.castello { font-size: clamp(48px, 14vw, 78px); margin: 18px 0 4px; }
         .closing { margin-top: 66px; font-size: 18px; font-style: italic; }
         .scroll-hint { margin-top: 35px; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 15px; font-style: italic; letter-spacing: 1px; opacity: .75; animation: hintPulse 2s ease-in-out infinite; }
         .scroll-hint b { font-size: 25px; font-style: normal; font-weight: 400; }
@@ -528,6 +529,7 @@
                         <div class="ceremony-time">ORE 16:00</div>
                         <div class="ceremony-place">PARROCCHIA<br>SANTA MARIA DEL ROSARIO</div>
                         <div class="luogo">Sala di Cesenatico</div>
+						<div class="scroll-hint"><span>Scorri verso il basso</span><b>&#8595;</b></div>
                     </div>
                 </section>
                 <section class="invite-section reception reveal">
