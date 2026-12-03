@@ -451,6 +451,45 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Posizione e comparsa del foglio dentro la busta */
+        .envelope .letter {
+            position: absolute;
+            left: 7%;
+            top: 16%;
+            width: 86%;
+            height: 72%;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(8%);
+            overflow: hidden;
+            pointer-events: none;
+            transition: opacity .65s 1.05s ease,
+                        transform 1.15s 1.05s cubic-bezier(.22,.61,.36,1);
+        }
+        .envelope.open .letter {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .envelope .letter-preview {
+            position: absolute;
+            inset: 0;
+            background: #fffaf1;
+            box-shadow: 0 5px 18px rgba(73,54,34,.16);
+            overflow: hidden;
+        }
+        .envelope .letter-preview-frame {
+            position: absolute;
+            inset: 3%;
+            width: 94%;
+            height: 94%;
+        }
+        .envelope.dissolve .letter {
+            opacity: 0;
+            transform: translateY(2%);
+            transition: opacity 1.5s ease-in-out,
+                        transform 1.5s ease-in-out;
+        }
 </style>
     
     
