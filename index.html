@@ -649,12 +649,17 @@
         const env = document.getElementById('envelope');
         const invite = document.getElementById('invite');
         const seal = document.getElementById('seal');
+		const music = document.getElementById('music');
 
         seal.addEventListener('click', () => {
+		
+			music.volume = 0.3;
+			music.play().catch(() => {});
+
             seal.disabled = true;
             env.classList.add('open');
             intro.classList.add('active');
-
+			
             setTimeout(() => env.classList.add('dissolve'), 2300);
 
             setTimeout(() => {
@@ -694,4 +699,7 @@
         }
         </script>
     </body>
+	<audio id="music" loop>
+    <source src="audio/disfruto-instrumental.mp4" type="audio/mp4">
+</audio>
 </html>
