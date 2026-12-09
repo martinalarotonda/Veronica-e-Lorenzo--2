@@ -79,10 +79,26 @@
             z-index 0s 1.35s,
             opacity 1.5s ease-in-out;
         }
+		
+		.icons-row {
+			display: flex;
+			flex-direction: row;
+			justify-content: center;
+			align-items: center;
+			flex-wrap: nowrap;
+			gap: 25px;
+			margin: 15px auto;
+			width: 100%;
+		}
+
+		.icons-row .location-icon {
+			margin: 0;
+			flex-shrink: 0;
+		}
 
         .seal {
 			position: absolute;
-			top: 100%;
+			top: 42%;
 			left: 49%;
 
 			width: clamp(65px, 26vw, 115px);
@@ -108,7 +124,9 @@
         }
 		
 		.open .seal {
-			transform: translate(-50%, calc(-50% - 35px)) rotateX(45deg);
+			opacity: 0;
+			transform: translate(-50%,-50%) scale(1.15);
+            pointer-events: none
 		}
 
         .open {
@@ -199,7 +217,7 @@
 		}
 		
 		.names + .script_word {
-			margin-top: 35px;
+			margin-top: 42px;
 		}
 		
         .script_word {
@@ -210,15 +228,19 @@
 			margin: 0;
 		}
 		
+		.script_word + .script {
+			margin-top: 5px;
+		}
+		
 		.script + .script_word {
-			margin-top: -15px;
+			margin-top: -5px;
 		}
 		
 		.heart-divider {
 			display: block;
 			width: 50%;
 			height: auto;
-			margin: 15px auto 5px;
+			margin: 20px auto 5px;
 			color: #68452f;
 		}
 
@@ -227,7 +249,7 @@
 			font-weight: 600;
 			line-height: 0.9;
 			letter-spacing: 4px;
-			margin: 5px 0 25px
+			margin: 8px 0 25px
         }
 
         .details {
@@ -409,11 +431,20 @@
         .ceremony-place { font-size: clamp(21px, 6vw, 30px); line-height: 1.18; letter-spacing: 1.5px; }
         .luogo { font-size: clamp(20px, 6vw, 29px); font-style: italic; margin-top: 16px; }
         .receive { font-size: 18px; letter-spacing: 2px; margin-top: 22px; }
+		.info { font-size: 18px; letter-spacing: 2px; margin-top: 45px; }
         .reception { padding-bottom:140px; } 
 		.castello { font-size: clamp(48px, 14vw, 78px); margin: 18px 0 4px; }
         .closing { margin-top: 66px; font-size: 18px; font-style: italic; }
         .scroll-hint { margin-top: 35px; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 15px; font-style: italic; letter-spacing: 1px; opacity: .75; animation: hintPulse 2s ease-in-out infinite; }
-        .scroll-hint b { font-size: 25px; font-style: normal; font-weight: 400; }
+        .location-caption {
+			text-align: center;
+			font-style: italic;
+			font-size: clamp(11px, 3.2vw, 14px);
+			color: #68452f;
+			margin-top: 0px;
+			letter-spacing: 0.5px;
+		}
+		.scroll-hint b { font-size: 25px; font-style: normal; font-weight: 400; }
         @keyframes hintPulse { 50% { transform: translateY(7px); opacity: .42; } }
         .reveal { opacity: 0; transform: translateY(32px); transition: opacity 1s ease, transform 1s cubic-bezier(.22,.61,.36,1); }
         .reveal.visible { opacity: 1; transform: translateY(0); }
@@ -439,6 +470,14 @@
         .invite-section { z-index: 1; }
         .invite-section .section-content { z-index: 2; }
         .letter .frame-global { height: calc(300% - 24px); }
+		
+		icons-row + .location-caption {
+			margin-top: -50px;
+		}
+		
+		location-caption + .info {
+			margin-top: 20px;
+		}
 
         /* Foglio decorativo visibile dentro la busta */
         .letter { transition: opacity 1.5s ease-in-out; }
@@ -560,9 +599,9 @@
 				<div class="flap-shadow">
 				</div>
                 <div class="flap">
-                <button class="seal" id="seal" aria-label="Apri la busta">
-                </button>
 				</div>
+				<button class="seal" id="seal" aria-label="Apri la busta">
+                </button>
 				<div class="open-text">Tocca per aprire</div>
             </div>
             
@@ -651,35 +690,6 @@
                         <div class="ceremony-time">ORE 16:00</div>
                         <div class="ceremony-place">PARROCCHIA<br>SANTA MARIA DEL ROSARIO</div>
                         <div class="luogo">Sala di Cesenatico</div>
-						<a class="location-icon"
-						   href="https://maps.app.goo.gl/6CdSjhNgN4AZWJfD7?g_st=iw"
-						   target="_blank"
-						   rel="noopener noreferrer"
-						   aria-label="Indicazioni stradali per la chiesa">
-
-							<svg viewBox="0 0 64 64"
-								 fill="none"
-								 stroke="currentColor"
-								 stroke-width="1.5"
-								 stroke-linecap="round"
-								 stroke-linejoin="round">
-
-								<path d="M32 3 V15 M26 9 H38
-										 M17 30 L32 15 L47 30
-										 M21 27 V57 H43 V27
-										 M21 36 L7 44 V57 H21
-										 M43 36 L57 44 V57 H43
-										 M7 57 H57"/>
-
-								<path d="M27 57 V46
-										 A5 5 0 0 1 37 46 V57"/>
-
-								<circle cx="32" cy="31" r="4"/>
-
-								<path d="M13 46 V51 M51 46 V51"/>
-
-							</svg>
-						</a>
 						<div class="scroll-hint"><span>Scorri verso il basso</span><b>&#8595;</b></div>
                     </div>
                 </section>
@@ -727,31 +737,72 @@
                         <div class="receive">PRESSO</div>
                         <div class="castello">il Castello di Ribano</div>
                         <div class="luogo">Savignano sul Rubicone</div>
-						<a class="location-icon"
-						   href="https://maps.app.goo.gl/J9Qw37kU88ADWcmE7?g_st=iw"
-						   target="_blank"
-						   rel="noopener noreferrer"
-						   aria-label="Posizione della cerimonia">
-
-							<svg viewBox="0 0 64 64"
-								 fill="none"
-								 stroke="currentColor"
-								 stroke-width="1.5"
-								 stroke-linecap="round"
-								 stroke-linejoin="round">
-
-								<path d="M32 58
-										 C26 49 12 35 12 24
-										 A20 20 0 0 1 52 24
-										 C52 35 38 49 32 58 Z"/>
-
-								<circle cx="32" cy="24" r="8"/>
-
-							</svg>
-						</a>
                         <div class="closing"></div>
+						
+						<div class="icons-row">
+
+							<a class="location-icon"
+							   href="https://maps.app.goo.gl/6CdSjhNgN4AZWJfD7?g_st=iw"
+							   target="_blank"
+							   rel="noopener noreferrer"
+							   aria-label="Indicazioni stradali per la chiesa">
+
+								<svg viewBox="0 0 64 64"
+									 fill="none"
+									 stroke="currentColor"
+									 stroke-width="1.5"
+									 stroke-linecap="round"
+									 stroke-linejoin="round">
+
+									<path d="M32 3 V15 M26 9 H38
+											 M17 30 L32 15 L47 30
+											 M21 27 V57 H43 V27
+											 M21 36 L7 44 V57 H21
+											 M43 36 L57 44 V57 H43
+											 M7 57 H57"/>
+
+									<path d="M27 57 V46
+											 A5 5 0 0 1 37 46 V57"/>
+
+									<circle cx="32" cy="31" r="4"/>
+
+									<path d="M13 46 V51 M51 46 V51"/>
+
+								</svg>
+							</a>
+							
+							<a class="location-icon"
+							   href="https://maps.app.goo.gl/J9Qw37kU88ADWcmE7?g_st=iw"
+							   target="_blank"
+							   rel="noopener noreferrer"
+							   aria-label="Posizione della cerimonia">
+
+								<svg viewBox="0 0 64 64"
+									 fill="none"
+									 stroke="currentColor"
+									 stroke-width="1.5"
+									 stroke-linecap="round"
+									 stroke-linejoin="round">
+
+									<path d="M32 58
+											 C26 49 12 35 12 24
+											 A20 20 0 0 1 52 24
+											 C52 35 38 49 32 58 Z"/>
+
+									<circle cx="32" cy="24" r="8"/>
+
+								</svg>
+							</a>
+							
+						</div>
+						<div class="location-caption">
+							Scopri come raggiungerci
+						</div>
+						</div>
                     </div>
+					<div class="info">Per ora, segnate questa data!<br>Presto vi daremo tutti i dettagli.</div>
                 </section>
+				
             </article>
         </main>
 		<audio id="music" loop>
